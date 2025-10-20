@@ -1,0 +1,57 @@
+{% extends "gossip/base.html"%}
+{% block styles%}
+	Gossips
+{% endblock %}
+{% block content%}
+		<div class="feeds-content">
+			<a class="post" href="{% url 'post' %}" title="Post">
+				<i class="fas fa-plus fa-2x"></i>
+			</a>
+			<a class="back-to-top" href="#" title="Back to top">
+				<i class="fas fa-chevron-up fa-2x"></i>
+			</a>
+			<div class="sidebar ">
+				<a class="mb-2" href="{% url 'most_viewed' %}">Most viewed gossips</a>
+				<a href="{% url 'search' %}">Search </a>
+			</div>
+
+			<div class="gossipss " style="margin-bottom:100px;">
+			    {%for gossip in page_obj %}
+				<div class="{% cycle 'gossip mb-3' 'gossip mb-3 shift-right' %}" onclick="location.href='{% url 'viewgossip' gossip.id %}';" style="cursor: pointer;" id="feeds-gossip">
+					<a href="{% url 'profile' gossip.gossiper %}">
+						<img src="{{gossip.gossiper.profile.profile_pic.url}}" alt="" height="42px" width="45px" class="mr-2">
+					</a>
+					<div class="d-flex t align-items-center">
+						<a href="{% url 'profile' gossip.gossiper %}">
+							<h5 class="mr-2 mt-2">{{gossip.gossiper}}</h5>
+						</a>
+						<span>--{{gossip.created}}--</span>
+					</div>
+					<p>
+					    {{gossip.gossip|truncatechars:370}}
+
+					</p>
+
+				</div>
+			    {% endfor %}
+			</div>
+		{% if page_obj.paginator.num_pages > 1 %}
+		{% if page_obj.has_previous %}
+		    		<a href="?page=1" class="btn btn-outline-info mb-2 mt-2">First</a>
+		    		<a href="?page={{page_obj.previous_page_number}}" class="btn btn-outline-info mb-2">Previous</a>
+			{% endif %}
+		    	{% for num in page_obj.paginator.page_range%}
+		    		{%if page_obj.number == num%}
+		    			<a href="?page={{num}}" class="btn btn-info mb-2">{{num}}</a>
+		    		{% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3'%}
+		    			<a href="?page={{num}}" class="btn btn-outline-info mb-2">{{num}}</a>
+		    		{% endif %}
+		    	{% endfor %}
+		    	{% if page_obj.has_next %}
+		    		<a href="?page={{page_obj.next_page_number}}" class="btn btn-outline-info mb-2">Next</a>
+		    		<a href="?page={{page_obj.paginator.num_pages}}" class="btn btn-outline-info mb-2 mt-2">Last</a>
+			{% endif %}
+		    {%endif%}
+		</div>
+
+{%endblock%}

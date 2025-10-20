@@ -1,0 +1,91 @@
+{% extends "gossip/base.html" %}
+{% block styles%}
+	View Gossip
+{% endblock %}
+
+{% block content%}
+		<a class="back-to-top" href="#">
+			<i class="fas fa-chevron-up fa-2x"></i>
+		</a>
+		<div class="gossip" id="view-gossip">
+			<a href="{% url 'profile' gossip.gossiper %}">
+				<img src="{{gossip.gossiper.profile.profile_pic.url}}" alt="" height="42px" width="42px" class="mr-2">
+			</a>
+			<div class="d-flex t align-items-center">
+				<a href="{% url 'profile' gossip.gossiper %}">
+					<h5 class="mr-2 mt-2">{{gossip.gossiper}}</h5>
+				</a>
+				<span>--{{gossip.created}}--</span>
+			</div>
+			<p>{{gossip.gossip}} </p>
+		</div>
+		{% if user == gossip.gossiper %}
+		<form  method="POST" class="delete-form">
+		    {% csrf_token %}
+			<button class="btn btn-danger mt-3">Delete</button>
+		</form>
+		{% endif %}
+		<div class="comments-container ">
+				<h3>Comments</h3>
+				<form action="{% url 'save_comments' gossip.id  %}#comment" method="POST">
+					<div class="comment">
+					    	{% csrf_token %}
+						<textarea name="comment"  cols="20" rows="10" maxlength="500"></textarea>
+						<button class="btn btn-info " type="submit">Comment</button>
+					</div>
+				</form>
+		    		{%if comments %}
+
+				<div class="comments">
+				    	{% for comment in comments %}
+					<div class="gossip  mb-2" id="comment">
+						<a href="{% url 'profile' comment.user.username %}">
+						<img src="{{comment.user.profile.profile_pic.url}}" alt="" height="42px" width="45px" class="mr-2">
+					</a>
+						<div class="d-flex t align-items-center">
+							<a href="{% url 'profile' comment.user.username %}">
+								<h5 class="mr-2 mt-2">{{comment.user.username}}</h5>
+							</a>
+							<span>--{{comment.date}}--</span>
+						</div>
+						<p class="mt-2">{{comment.comment}}</p>
+					</div>
+				    	{% if user == comment.user or user == gossip.gossiper %}
+				    		<form action="{% url 'delete_comment' comment.id %}#comment" method="POST" class="comment-delete">
+					    {% csrf_token %}
+						<button class="btn btn-danger mt-1 " >Delete</button>
+					</form>
+					{% endif %}
+				    	<div class="reply-container mb-5 mt-5">
+						<form action="{% url 'reply' comment.id %}#replies" method="POST">
+						    	{% csrf_token %}
+							<textarea  cols="10" rows="1" placeholder="reply" name="reply" maxlength="400"></textarea>
+							<button class="btn btn-info" type="submit" >reply</button>
+						</form>
+					    	{% if comment.replies.all %}
+					    	{% for reply in comment.replies.all %}
+						<div class="gossip mt-3 mb-4" id="replies">
+							<h6>Replying {{comment.user.username}}</h6>
+							<a href="{% url 'profile' reply.reply_user %}"><img src="{{reply.reply_user.profile.profile_pic.url}}" alt="" height="42px" width="45px" class="mr-2"></a>
+							<div class="d-flex t align-items-center">
+							    <a href="{% url 'profile' reply.reply_user %}">
+								  <h5 class="mr-2 mt-2">{{reply.reply_user}}</h5>
+							    </a>
+								<span>--{{reply.date}}--</span>
+							</div>
+							<p class="mt-2">{{reply.reply}}</p>
+						</div>
+					    {% if user == reply.reply_user or user == gossip.gossiper %}
+				    		<form action="{% url 'delete_reply' reply.id %}#comment" method="POST" class="reply-delete">
+					    		{% csrf_token %}
+							<button class="btn btn-danger mb-3" style="margin-top:-10px;">Delete</button>
+						</form>
+					{% endif %}
+					    {% endfor %}
+					    	{% endif %}
+					</div>
+				    	{% endfor %}
+				</div>
+		    		{%endif%}
+			</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "gossip/base.html"%}
+{% block styles%}
+	Login
+{% endblock %}
+
+{% block content%}
+		<div class="signup-login-box  text-center">
+			    {% if error_message %}
+			    <div class="alert alert-danger">
+				    <strong>{{error_message}}</strong>
+			    </div>
+		    		{% endif %}
+		    		{% if messages %}
+		    			{% for message in messages%}
+					<div class="alert alert-success">
+						<strong>{{message}}</strong>
+					</div>
+		    			{%endfor%}
+		    		{% endif %}
+			    <form action="" method="POST">
+				  {% csrf_token %}
+				  <h2 class="mb-5 font-weight-bold">Login</h2>
+				  <div class="input-field d-flex form-group align-items-center">
+				  <i class="far fa-user mr-2"></i>
+				  <input type="text" placeholder="Username" name="username" class="form-control">
+				  </div>
+				  <div class="input-field form-group d-flex align-items-center">
+				  <i class="fas fa-lock mr-2"></i>
+				  <input type="password" placeholder="Password" name="password" class="form-control">
+				  </div>
+				  <button class="btn btn-info btn-lg mt-2 mb-3" type="submit">Login</button>
+				  <a href="{% url 'password_reset'%}" class="text-left d-block text-info " style="width: 140px;">forgot password?</a>
+			    </form>
+   		</div>
+{% endblock %}

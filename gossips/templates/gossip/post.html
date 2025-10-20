@@ -1,0 +1,20 @@
+{% extends "gossip/base.html"%}
+{% block styles%}
+	Post
+{% endblock %}
+
+{% block content%}
+		<div class="post-gossip  text-center ">
+			<form method="POST" >
+			    {% csrf_token %}
+				<div class="input-field d-flex form-group pt-3 pb-3">
+					<i class="fas fa-pencil-alt mt-2"></i>
+					<textarea name="gossip"  cols="30" rows="10" class="form-control ml-2 mr-3"
+						placeholder="Write your ofofo"></textarea>
+				</div>
+				<button class="btn btn-info btn-lg" id="post-btn" type="submit">
+					Post
+				</button>
+			</form>
+		</div>
+{% endblock %}

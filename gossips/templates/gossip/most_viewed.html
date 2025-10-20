@@ -1,0 +1,41 @@
+{% extends "gossip/base.html"%}
+{% load hitcount_tags %}
+{% block styles%}
+	Most Viewed
+{% endblock %}
+
+{% block content%}
+		<div class="most-viewed">
+			<a class="post" href="{% url 'post' %}" title="Post">
+				<i class="fas fa-plus fa-2x"></i>
+			</a>
+			<a class="back-to-top" href="#" title="Back to top">
+				<i class="fas fa-chevron-up fa-2x"></i>
+			</a>
+			<h2 >Most viewed gossips</h2>
+		<div class="gossipss mt-5" >
+			    {%for gossip in top_gossips %}
+		    		{% get_hit_count for gossip as count %}
+		    		{% if count > "0"  %}
+				<div class="{% cycle 'gossip mb-4' 'gossip mb-4 shift-right' %}" onclick="location.href='{% url 'viewgossip' gossip.id %}';" style="cursor: pointer;" id="feeds-gossip">
+				    <p class="text-info">Views: {% get_hit_count for gossip  %}</p>
+				    <a href="{% url 'profile' gossip.gossiper %}">
+						<img src="{{gossip.gossiper.profile.profile_pic.url}}" alt="" height="42px" width="45px" class="mr-2">
+					</a>
+					<div class="d-flex t align-items-center">
+						<a href="{% url 'profile' gossip.gossiper %}">
+							<h5 class="mr-2 mt-2">{{gossip.gossiper}}</h5>
+						</a>
+						<span>--{{gossip.created}}--</span>
+					</div>
+					<p>
+					    {{gossip.gossip|truncatechars:370}}
+
+					</p>
+				</div>
+		    		{% endif %}
+
+			    {% endfor %}
+			</div>
+		</div>
+{% endblock %}
